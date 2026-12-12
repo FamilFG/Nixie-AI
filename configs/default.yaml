@@ -1,0 +1,56 @@
+llm:
+  model: "gemini/gemini-3.8-flash"
+  fixer_model: "gemini/gemini-3.8-flash"
+  planner_model: "gemini/gemini-3.8-flash"
+  critic_model: "gemini/gemini-3.8-flash"
+  fallbacks:
+    - "gemini/gemini-3.6-flash"
+    - "gemini/gemini-3.5-flash"
+    - "gemini/gemini-3.1-flash-lite"
+    - "gemini/gemini-2.5-flash"
+    - "gemini/gemini-2.5-flash-lite"
+    - "nvidia_nim/moonshotai/kimi-k3.1-pro"
+    - "nvidia_nim/minimaxai/minimax-m3.1-flash"
+    - "nvidia_nim/nvidia/nemotron-3-ultra-550b-a55b"
+  critic_fallbacks:
+    - "gemini/gemini-3.6-flash"
+    - "gemini/gemini-3.5-flash"
+    - "gemini/gemini-3.1-flash-lite"
+    - "gemini/gemini-2.5-flash"
+    - "nvidia_nim/nvidia/nemotron-3.5-super-vl-120b-a12b"
+    - "nvidia_nim/thinkingmachines/inkling-2-mini"
+  temperature: 0.2
+  max_tokens: 4096
+
+sculta:
+  bin: ""
+  timeout_sec: 30
+
+blender:
+  bin: ""
+  timeout_sec: 90
+  merge_meshes: false
+
+validation:
+  gltf_validator_bin: ""
+  default_poly_budget: 10000
+  min_bound_meters: 0.05
+  max_bound_meters: 100.0
+  ground_tolerance: 0.02
+
+pipeline:
+  default_backend: "auto"
+  max_retries: 3
+  default_style_preset: "low_poly_stylized"
+
+storage:
+  backend: "local"
+  s3_bucket: "nixie-ai-assets"
+  s3_region: ""
+  output_dir: "GeneratedModels"
+  db_path: "nixie_sessions.db"
+
+server:
+  host: "0.0.0.0"
+  port: 8000
+  require_api_key: false

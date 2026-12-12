@@ -1,0 +1,18 @@
+presets:
+  low_poly_stylized:
+    description: "Clean low-poly game assets with flat/crisp shading, subtle bevels, and vibrant PBR base colors."
+    poly_budget: 5000
+    bevel_width: 0.015
+    flat_shading: true
+
+  voxel_like:
+    description: "Blocky, grid-aligned proportions with sharp edges and solid palette colors."
+    poly_budget: 4000
+    bevel_width: 0.0
+    flat_shading: true
+
+  realistic_pbr:
+    description: "Higher segment counts, smoother bevels, and calibrated roughness/metallic values."
+    poly_budget: 12000
+    bevel_width: 0.02
+    flat_shading: false
